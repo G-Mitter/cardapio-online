@@ -1,23 +1,19 @@
 @AGENTS.md
 
-## Regras de trabalho (Guilherme)
+## Regras de trabalho
 
-- Responder em português do Brasil, com frases curtas e sem travessão.
-- Antes de editar arquivos, rodar comandos que alterem algo ou abrir PR, enviar um plano curto (o que muda, onde, riscos, o que fica de fora) e esperar o OK. Pesquisa e leitura são livres.
-- Uma issue por PR, com "Closes #N". O Guilherme cria as issues e faz os merges.
-- Ao sugerir uma issue, enviar o título e a descrição prontos para copiar e colar, no formato Para que serve, O que fazer, Fora desta issue e Pronto quando.
-- Antes de abrir o PR: rodar `npx tsc --noEmit`, `npx eslint src tests` e `npx vitest run tests/int`, e conferir a tela no navegador quando houver tela.
-- Rodar `graphify update .` em cada PR de código e incluir `graphify-out/` no mesmo PR. Com dois PRs abertos ao mesmo tempo, atualizar o grafo só depois do merge, para não dar conflito no `graph.json`.
-- Registrar na memória do projeto o que a próxima thread precisaria perguntar de novo.
-- Não inventar: o que não foi verificado deve ser dito como "não verificado".
+- Responder em português do Brasil, frases curtas, sem travessão.
+- Antes de editar, alterar ou abrir PR: plano curto (o que, onde, riscos, fora de escopo) e esperar OK. Leitura é livre.
+- Uma issue por PR, com "Closes #N". O dono cria as issues e faz os merges; sugira issue com Para que serve, O que fazer, Fora desta issue, Pronto quando.
+- Antes do PR: `npx tsc --noEmit`, `npx eslint src tests`, `npx vitest run tests/int` e conferir a tela no navegador.
+- Guardar na memória o que a próxima conversa precisaria perguntar de novo.
+- Dizer "não verificado" no que não foi verificado.
 
 ## graphify
 
-This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
+- Com `graphify-out/graph.json`, rode `graphify query "<pergunta>"` antes de buscar ou ler código (também nos subagentes); `graphify path` e `graphify explain` para relações. `GRAPH_REPORT.md` só para visão geral.
+- Em PR de código, rode `graphify update .` e inclua `graphify-out/` (diff grande é esperado). Com dois PRs abertos, atualize só após o merge.
 
-Rules:
-- When graphify-out/graph.json exists, run `graphify query "<question>"` before your first grep, search or source-file read for a codebase question, and put this rule in every subagent prompt that explores code. Read raw files only for lines the graph or an earlier read already located. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts. These return a scoped subgraph, usually much smaller than GRAPH_REPORT.md or raw grep output.
-- If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
-- Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
-- After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
-- A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
+## Arquivos externos
+
+Mídias e documentos fora do código ficam em `~/claude-arquivos/cardapio-online/`. Consulte só quando o usuário pedir explicitamente.
